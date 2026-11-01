@@ -48,14 +48,20 @@ sessions are stored as digests, so a read-only leak of the session store lets no
 ## Running it
 
 ```bash
+npm ci          # required once per checkout — see the note below
 npm run dev     # http://localhost:8888 — static pages + API on the real handlers
-npm test        # 24 tests covering the claims above
+npm test        # 63 tests covering the claims above
 npm run keygen  # generate production keys
 ```
 
-No dependencies, no build step, no CDN. The site's thesis is confidentiality, so it doesn't ship
-a script tag that phones a third party on every pageview — every asset is first-party, which is
-also what makes the strict CSP in `netlify.toml` possible.
+**`npm ci` first, on any fresh checkout.** There is exactly one runtime dependency,
+`@netlify/blobs`, which `lib/store-blobs.js` imports. Skip the install and `npm test` fails with
+`ERR_MODULE_NOT_FOUND` on the store-parity suite — which looks alarmingly like a broken store and
+is only a missing `node_modules`. Worth knowing before you go debugging the wrong thing.
+
+No build step and no CDN. The site's thesis is confidentiality, so it doesn't ship a script tag
+that phones a third party on every pageview — every asset is first-party, which is also what
+makes the strict CSP in `netlify.toml` possible.
 
 ### Environment
 

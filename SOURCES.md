@@ -15,6 +15,24 @@ That is good enough to design a product around. It is **not** good enough to pub
 about a named company. Quoting a document you have not personally read is how a comparison
 page becomes a defamation problem.
 
+## Why this is still blocked (re-checked 2026-11-01)
+
+The cause is identified, and it is **not** that these pages are hard to read — it is one
+setting. `polsia.com` fails DNS resolution from this environment
+(`getaddrinfo ENOTFOUND polsia.com`): the environment's network policy denies the host, so
+every fetch fails before any HTTP request is made.
+
+The fix is in the cloud environment's settings — the environment menu in the session title
+bar, then **Edit** → **Network access**: either raise the access level, or add `polsia.com`
+under **Allowed domains**, leaving *Allow package managers* ticked (that box is what keeps
+`npm ci` working). Steps: https://code.claude.com/docs/en/cloud-environments#network-access
+
+Once that host resolves, **every unchecked row below can be completed without the account
+owner doing the reading** — the fetch, the verbatim extraction, and the archive.org snapshot
+are all automatable. Until then no row may be filled in: an unreachable page produces no
+quote, and a remembered or reconstructed quote is exactly the failure this file exists to
+prevent.
+
 ## The rule
 
 > Quote, never characterise. Date every retrieval. Archive every source.
