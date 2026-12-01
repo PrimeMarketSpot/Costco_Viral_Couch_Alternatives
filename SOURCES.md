@@ -44,80 +44,107 @@ accurate, which is more persuasive anyway.
 
 ## Checklist
 
-For each row below: open the live URL, find the clause, copy the text **verbatim**, record the
-date, capture an archive.org snapshot, then replace the `¶?` placeholder in the `.src` link
-with the real section reference.
+**Verified 2026-12-01.** Method: `polsia.com` is a client-rendered single-page app — a plain
+`curl` of `/terms` and `/privacy` returns the identical 32,090-byte shell with zero occurrences of
+`confidential`. Every quote below was taken from the **rendered** DOM (`document.body.innerText`)
+in headless Chromium, not from the HTML source and not from search-engine extraction. Section
+labels are the headings as rendered.
+
+Archive status: snapshots exist at
+`web.archive.org/web/20261121082039/https://polsia.com/terms` and
+`.../20261121082332/https://polsia.com/privacy`, but `web.archive.org/save/` was refused from this
+environment (connection reset) and fetching the existing snapshots returned 403, so **it is not
+confirmed that either snapshot captured the rendered legal text** rather than the same empty shell.
+Treat the archive row as open.
 
 ### polsia.com/terms
 
-- [ ] **Revenue share.** Confirm the rate and the exact wording. Draft has: a fee
-      *"currently 20%"* on all customer payments received through the Services.
-      → Also determine whether the rate can be changed unilaterally, and on what notice.
-- [ ] **Payment routing.** Confirm money flows through the platform's Stripe Connect rather
-      than the user's own account.
-- [ ] **Hold period.** Draft has 14 days. Verify.
-- [ ] **Minimum withdrawal.** Draft has $50. Verify.
-- [ ] **Withdrawal cap.** Draft has ~$500 per calendar month. Verify, and note whether it
-      varies by plan.
-- [ ] **Code ownership.** Find the precise ownership language. Draft asserts the user does not
-      own the code but may export it. This row needs an exact quote or it gets cut — "you don't
-      own it" is a strong claim to make about someone else's contract.
-- [x] **Confidentiality — VERIFIED 2026-08-28.** The premise holds, and in a stronger form than
-      "no clause". `confidential` appears twice in the Terms, and **both obligations run from the
-      user to the company**:
+- [x] **Confidentiality — VERIFIED, premise holds.** `confidential` occurs **three** times, in two
+      clauses (an earlier note in this file said twice; the Beta Offerings clause contains two of
+      the three). Every occurrence runs from the user to the company:
 
-      §F (Beta Offerings): "For any such confidential Beta Offerings, you agree to not disclose,
-      divulge, display, or otherwise make available any of the Beta Offerings without our prior
-      written consent."
+      §VII.F (Beta Offerings): "If we provide you any Beta Offerings on a closed beta or
+      confidential basis, we will notify you of such as part of your use of the Beta Offerings. For
+      any such confidential Beta Offerings, you agree to not disclose, divulge, display, or
+      otherwise make available any of the Beta Offerings without our prior written consent."
 
-      §2 (Eligibility and Accounts): "You are solely responsible for maintaining the
+      §II (Eligibility and Accounts): "You are solely responsible for maintaining the
       confidentiality and security of your credentials."
 
-      The first protects their beta features; the second is about the user's password. Neither
-      places the company under a duty of confidence toward a submitted idea. This is a better
-      finding than absence would have been: they know how to draft a confidentiality clause, and
-      drafted one for their own benefit and not the user's.
+      Neither places the company under a duty of confidence toward a submitted idea.
 
-      **Still outstanding for this row before publish:**
-      - [ ] Confirm the browser's find bar reported only these hits (e.g. "3 of 3") — a missed
-            occurrence elsewhere in the document would undercut the claim.
-      - [ ] Search `/privacy` for `confidential` too, and record what is there.
-      - [ ] archive.org snapshot of `/terms`, so the quotes can be dated and shown as-of.
-- [ ] **Export after termination.** What survives cancellation? Is export gated on an active
-      subscription?
-- [ ] **Feedback clause.** Check for a perpetual/irrevocable licence over "Feedback", which
-      often sweeps in more than users expect.
+- [x] **Feedback clause — VERIFIED, and stronger than expected.** §VII.E: "You acknowledge and
+      expressly agree that Feedback becomes the sole and exclusive property of Polsia. You hereby
+      assign to Polsia any and all right, title, and interest (including, but not limited to, any
+      patent, copyright, trade secret, trademark, moral rights, and any and all other intellectual
+      property right) that you may have in and to any and all Feedback." Now a row on the page.
+
+- [x] **Export after termination — VERIFIED.** §XII: "You may export your data during the 30-day
+      period immediately following termination. After such period, we may delete your information."
+      Not gated on an active subscription in that sentence.
+
+- [x] **Revenue share — DRAFT WAS FALSE, CORRECTED.** The draft claimed a fee "currently 20%" on
+      all customer payments. The 20% is the **advertising** platform fee on ad spend (§V.iii: "A
+      platform fee (currently 20%) is applied to all advertising spend"). The fee on customer
+      payments is **3%** — §VI.C: "Polsia charges a platform fee (currently 3%) on all customer
+      payments received through the Services. For example, a $100 customer payment results in $97
+      credited to Your Organization's balance and $3 retained by Polsia. We may adjust the fee rate
+      prospectively with notice." Rate is unilaterally variable on notice, as drafted.
+
+- [x] **Payment routing / hold / minimum / cap — DRAFT WAS FALSE ON THREE OF FOUR, CORRECTED.**
+      §VI.D: "Polsia does not impose a minimum payout amount or monthly payout cap." So the $50
+      minimum and the ~$500 monthly cap do not exist. The hold is **31 days**, not 14 — §VI.C:
+      "Funds from customer payments are subject to a settlement period (currently 31 days) before
+      becoming available for payout." Payouts do require a Stripe Connect Express account with KYC
+      (§VI.D), but §VI.A makes the user the merchant of record: "You are the merchant of record for
+      transactions with your customers."
+
+- [x] **Code ownership — DRAFT WAS FALSE, CORRECTED.** The draft asserted the user does not own the
+      code. §VII.A: "You retain ownership of content or inputs you provide to the Services ('Your
+      Inputs') and, as between you and Polsia, outputs generated by the Services (such as marketing
+      materials, website designs, and logos) specifically for Your Organization or on your behalf
+      ('Your Outputs')." And §III.i: "You retain ownership of the source code and data within those
+      resources." The row now says they grant ownership, because they do.
 
 ### polsia.com/privacy
 
-- [ ] **Model training.** Draft quote: *"may use Input and Output to improve their products and
-      technology, including by training or fine-tuning the AI models that power their tools."*
-      Verify verbatim, and capture how "Input" is defined — the strength of this row depends
-      entirely on whether submitted ideas fall inside that definition.
-- [ ] **Business transfer.** Draft quote: discloses information *"in connection with or
-      anticipation of an asset sale, merger, acquisition, or other business transaction,
-      including in the context of a bankruptcy proceeding or other restructuring matter."*
-- [ ] **Retention.** Draft quote: retained *"for as long as is reasonably necessary for the
-      purposes specified."*
-- [ ] **Third parties and subprocessors.** Is there a published subprocessor list?
-- [ ] **Sensitive information advisory.** Draft notes the policy advises users not to send
-      sensitive or confidential information over unsecure channels. Verify wording and
-      context before using it — read fairly, this may be boilerplate about email rather than
-      about the product's own submission flow, in which case it is not a fair row and
-      should be cut.
+- [x] **Model training — VERIFIED, and the definition holds.** §3: "We may also use Input and Output
+      to improve our products and technology, because it is in our legitimate interests to improve
+      and develop our Services, including by training or fine-tuning the AI models that power such
+      tools." "Input" is defined in the same sentence-group as "Any information you choose to input
+      or otherwise make available into our AI-powered Services, whether actively or passively" — so
+      a submitted idea is squarely inside it.
 
-### Pricing
+      Note for the page, and the fairest point available: the same policy carves Google data out —
+      "This does not apply to information received through Google APIs, which we never use to
+      develop, improve or train artificial intelligence or machine learning models." They know how
+      to write a no-training promise. They wrote one for Google and not for the user.
 
-- [ ] Confirm tiers. Draft has $20 / $50 / $200 / $500 / $1,000 per month. Note that one
-      third-party review cited $49, which conflicts. **Do not publish a price until it is read
-      off the live pricing page.**
+- [x] **Business transfer — VERIFIED verbatim.** §5, among the recipients of disclosure: "Third
+      parties in connection with or anticipation of an asset sale, merger, acquisition, or other
+      business transaction, including in the context of a bankruptcy proceeding or other
+      restructuring matter, as a matter of our legitimate interests to run a successful and
+      efficient business."
 
-### Third-party signals
+- [x] **Retention — VERIFIED verbatim.** §6: "We retain your information for as long as is
+      reasonably necessary for the purposes specified in this Privacy Notice."
 
-- [ ] Trustpilot rating and review count, with the date observed. Draft has ~1.8/5 across ~79
-      reviews as of mid-2026. This is a live figure that moves — either cite it with an
-      explicit "as of" date and re-check periodically, or leave it off. A stale rating is a
-      false statement with a timestamp on it.
+- [x] **Sensitive information advisory — CUT, as this file required.** The text is §6: "We recommend
+      that you do not use unsecure channels to send us sensitive or confidential information." Read
+      fairly that is boilerplate about data in transit, not about their own submission flow. This
+      file said in advance that such a reading means the row is not fair and should be cut, so it is
+      cut, and appears on the page only as a parenthetical noting it is about transit.
+
+- [ ] **Third parties and subprocessors.** Still open: no published subprocessor list located.
+
+### Still blocking publication
+
+- [ ] **Archive confirmation.** See the archive status note above. Required before publish: the
+      whole defence is being able to show what the document said on the date quoted.
+- [ ] **Pricing.** `polsia.com/pricing` returns **404**. The draft's $20/$50/$200/$500/$1,000 tiers
+      are unverified and must not be published. Find the real pricing surface or cut every number.
+- [ ] **Trustpilot.** Not re-checked. Cite with an explicit "as of" date or leave it off.
+- [ ] **Lawyer review** of the corrected page.
 
 ## When the checklist is complete
 

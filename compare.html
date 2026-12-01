@@ -79,8 +79,8 @@
               <span class="no">No — and the only confidentiality clauses run the other way</span>
               <a class="src" href="https://polsia.com/terms" data-verified="ok">ToS §F, §2</a>
               <p class="stakes">
-                The word “confidential” appears in their Terms twice. Both times the obligation runs
-                <strong>from the user to the company</strong>:
+                The word “confidential” appears in their Terms three times, in two clauses. Every
+                occurrence runs <strong>from the user to the company</strong>:
               </p>
               <blockquote class="quote">
                 <strong>§F, Beta Offerings:</strong> “For any such confidential Beta Offerings, you
@@ -92,8 +92,12 @@
                 maintaining the confidentiality and security of your credentials.”
               </blockquote>
               <p class="stakes">
-                The first protects their beta features. The second is about your password. Neither
-                places <em>them</em> under any duty of confidence toward the idea you submit.
+                Verified 2026-12-01 against the rendered live page: three occurrences, no others.
+                The first clause protects their beta features (the word appears twice within it);
+                the second is about your password. Neither places <em>them</em> under any duty of
+                confidence toward the idea you submit. Their Privacy Notice uses the word once more,
+                to advise you not to send confidential information over unsecure channels — a
+                statement about transit, not a promise about storage.
               </p>
             </td>
             <td>
@@ -106,9 +110,9 @@
             <td>Can your idea be used to train AI models?</td>
             <td>
               <span class="no">Yes</span>
-              <a class="src" href="https://polsia.com/privacy" data-verified="pending">Privacy ¶?</a>
-              <blockquote class="quote">“may use Input and Output to improve their products and technology, including by training or fine-tuning the AI models that power their tools”</blockquote>
-              <p class="stakes">Training is not reversible. Deleting an account does not remove an idea from model weights.</p>
+              <a class="src" href="https://polsia.com/privacy" data-verified="2026-12-01">Privacy §3</a>
+              <blockquote class="quote">We may also use Input and Output to improve our products and technology, because it is in our legitimate interests to improve and develop our Services, including by training or fine-tuning the AI models that power such tools.</blockquote>
+              <p class="stakes">Verified 2026-12-01. “Input” is defined in the same section as “Any information you choose to input or otherwise make available into our AI-powered Services, whether actively or passively” — which is what a submitted idea is. Their policy also states they never train on data received through Google APIs, so the carve-out they chose to write exists for Google’s data and not for yours. Training is not reversible: deleting an account does not remove an idea from model weights.</p>
             </td>
             <td>
               <span class="yes">No — barred by the NDA</span>
@@ -120,9 +124,9 @@
             <td>What happens to your idea if the company is acquired or fails?</td>
             <td>
               <span class="no">Transferable</span>
-              <a class="src" href="https://polsia.com/privacy" data-verified="pending">Privacy ¶?</a>
-              <blockquote class="quote">discloses information “in connection with or anticipation of an asset sale, merger, acquisition, or other business transaction, including in the context of a bankruptcy proceeding or other restructuring matter”</blockquote>
-              <p class="stakes">Your idea becomes an asset in the estate, transferable to whoever buys it.</p>
+              <a class="src" href="https://polsia.com/privacy" data-verified="2026-12-01">Privacy §5</a>
+              <blockquote class="quote">Third parties in connection with or anticipation of an asset sale, merger, acquisition, or other business transaction, including in the context of a bankruptcy proceeding or other restructuring matter, as a matter of our legitimate interests to run a successful and efficient business.</blockquote>
+              <p class="stakes">Verified 2026-12-01. Listed among the parties they may disclose information to. Your idea becomes an asset in the estate, transferable to whoever buys it.</p>
             </td>
             <td>
               <span class="yes">Obligation travels with the data</span>
@@ -133,9 +137,10 @@
           <tr>
             <td>Who owns the code that gets built?</td>
             <td>
-              <span class="no">Not you</span>
-              <a class="src" href="https://polsia.com/terms" data-verified="pending">ToS ¶?</a>
-              <p class="stakes">Reported as exportable but not owned. Verify the precise ownership language before publishing.</p>
+              <span class="yes">You do</span>
+              <a class="src" href="https://polsia.com/terms" data-verified="2026-12-01">ToS §VII.A, §III.i</a>
+              <blockquote class="quote">You retain ownership of content or inputs you provide to the Services (“Your Inputs”) and, as between you and Polsia, outputs generated by the Services … (“Your Outputs”).</blockquote>
+              <p class="stakes">Verified 2026-12-01. An earlier draft of this page claimed the user does not own the code. That was wrong, and it is corrected here rather than softened — their Terms grant ownership of inputs, outputs and repository source code alike.</p>
             </td>
             <td>
               <span class="yes">You do, on creation</span>
@@ -144,12 +149,26 @@
           </tr>
 
           <tr>
+            <td>What happens to a suggestion you make about the product?</td>
+            <td>
+              <span class="no">Assigned to the platform</span>
+              <a class="src" href="https://polsia.com/terms" data-verified="2026-12-01">ToS §VII.E</a>
+              <blockquote class="quote">You acknowledge and expressly agree that Feedback becomes the sole and exclusive property of Polsia. You hereby assign to Polsia any and all right, title, and interest (including, but not limited to, any patent, copyright, trade secret, trademark, moral rights, and any and all other intellectual property right) that you may have in and to any and all Feedback.</blockquote>
+              <p class="stakes">Verified 2026-12-01. Note the scope: patents and trade secrets, assigned by the act of suggesting. The boundary between “feedback on the product” and “my idea” is exactly where a founder is least able to police it.</p>
+            </td>
+            <td>
+              <span class="yes">Stays yours</span>
+              <p class="stakes">We take a licence to act on a suggestion, never ownership of it. Nothing you say about the tool transfers a patent or a trade secret.</p>
+            </td>
+          </tr>
+
+          <tr>
             <td>What share of your revenue does the platform take?</td>
             <td>
-              <span class="no">20%</span>
-              <a class="src" href="https://polsia.com/terms" data-verified="pending">ToS ¶?</a>
-              <blockquote class="quote">a fee “currently 20%” on all customer payments received through the Services</blockquote>
-              <p class="stakes">Note “currently”. Verify whether the rate is unilaterally variable.</p>
+              <span class="no">3% of customer payments</span>
+              <a class="src" href="https://polsia.com/terms" data-verified="2026-12-01">ToS §VI.C</a>
+              <blockquote class="quote">Polsia charges a platform fee (currently 3%) on all customer payments received through the Services. … We may adjust the fee rate prospectively with notice.</blockquote>
+              <p class="stakes">Verified 2026-12-01. An earlier draft of this page said 20% of all customer payments. That was false — 20% is their <em>advertising</em> platform fee on ad spend (§V.iii), not a cut of revenue. Corrected to their actual words. Note “currently”: the rate is variable on notice.</p>
             </td>
             <td>
               <span class="yes">0%</span>
@@ -160,22 +179,24 @@
           <tr>
             <td>Whose account does your customers’ money land in?</td>
             <td>
-              <span class="no">The platform’s</span>
-              <a class="src" href="https://polsia.com/terms" data-verified="pending">ToS ¶?</a>
-              <p class="stakes">Reported as routing via the platform’s Stripe Connect, with a 14-day hold, a $50 minimum, and a withdrawal cap around $500 per calendar month. Verify all four figures.</p>
+              <span class="muted">Yours as merchant of record; payouts via their Stripe Connect after 31 days</span>
+              <a class="src" href="https://polsia.com/terms" data-verified="2026-12-01">ToS §VI.A, §VI.C, §VI.D</a>
+              <blockquote class="quote">Funds from customer payments are subject to a settlement period (currently 31 days) before becoming available for payout. … Polsia does not impose a minimum payout amount or monthly payout cap.</blockquote>
+              <p class="stakes">Verified 2026-12-01. An earlier draft claimed a 14-day hold, a $50 minimum and a ~$500 monthly cap. Three of those were false: there is no minimum and no cap, and the settlement period is 31 days. Their Terms also make the user the merchant of record (§VI.A). The real, documented difference is the 31-day settlement, not a withdrawal trap.</p>
             </td>
             <td>
               <span class="yes">Yours</span>
-              <p class="stakes">We are never in the payment path — no connected account, no hold, no cap, no minimum.</p>
+              <p class="stakes">We are never in the payment path — no connected account, no settlement period, no cap, no minimum.</p>
             </td>
           </tr>
 
           <tr>
             <td>Can you export everything after you stop paying?</td>
             <td>
-              <span class="muted">Export offered; post-termination terms unverified</span>
-              <a class="src" href="https://polsia.com/terms" data-verified="pending">ToS ¶?</a>
-              <p class="stakes">Verify specifically what survives cancellation and whether export is gated on an active subscription.</p>
+              <span class="muted">Yes — 30 days, then deletion at their discretion</span>
+              <a class="src" href="https://polsia.com/terms" data-verified="2026-12-01">ToS §XII</a>
+              <blockquote class="quote">You may export your data during the 30-day period immediately following termination. After such period, we may delete your information.</blockquote>
+              <p class="stakes">Verified 2026-12-01. A real export right, not a trap — the difference is the length of the window and who bears the risk of missing it.</p>
             </td>
             <td>
               <span class="yes">Yes — guaranteed 90 days, never paywalled</span>
@@ -187,9 +208,9 @@
             <td>How long is your data retained?</td>
             <td>
               <span class="no">Open-ended</span>
-              <a class="src" href="https://polsia.com/privacy" data-verified="pending">Privacy ¶?</a>
-              <blockquote class="quote">retained “for as long as is reasonably necessary for the purposes specified”</blockquote>
-              <p class="stakes">The company determines what is necessary. No fixed deletion window.</p>
+              <a class="src" href="https://polsia.com/privacy" data-verified="2026-12-01">Privacy §6</a>
+              <blockquote class="quote">We retain your information for as long as is reasonably necessary for the purposes specified in this Privacy Notice.</blockquote>
+              <p class="stakes">Verified 2026-12-01. The company determines what is necessary. No fixed deletion window.</p>
             </td>
             <td>
               <span class="yes">Deleted within 30 days on request</span>
